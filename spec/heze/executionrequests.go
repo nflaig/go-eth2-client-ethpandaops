@@ -44,28 +44,28 @@ func (d *ValidatorPQData) UnmarshalText(text []byte) error {
 
 // ValidatorPQRegistrationRequest is an execution-layer validator PQ registration request.
 type ValidatorPQRegistrationRequest struct {
-	SourceAddress   bellatrix.ExecutionAddress `ssz-index:"0" json:"source_address" yaml:"source_address"`
-	ValidatorPubkey phase0.BLSPubKey           `ssz-index:"1" json:"validator_pubkey" yaml:"validator_pubkey"`
-	PQData          ValidatorPQData            `ssz-index:"2" json:"pq_data" yaml:"pq_data"`
+	SourceAddress   bellatrix.ExecutionAddress `json:"source_address" yaml:"source_address"`
+	ValidatorPubkey phase0.BLSPubKey           `json:"validator_pubkey" yaml:"validator_pubkey"`
+	PQData          ValidatorPQData            `json:"pq_data" yaml:"pq_data"`
 }
 
 // BuilderPQRegistrationRequest is an execution-layer builder PQ registration request.
 type BuilderPQRegistrationRequest struct {
-	SourceAddress bellatrix.ExecutionAddress `ssz-index:"0" json:"source_address" yaml:"source_address"`
-	BuilderPubkey phase0.BLSPubKey           `ssz-index:"1" json:"builder_pubkey" yaml:"builder_pubkey"`
-	PQData        phase0.Root                `ssz-index:"2" json:"pq_data" yaml:"pq_data"`
+	SourceAddress bellatrix.ExecutionAddress `json:"source_address" yaml:"source_address"`
+	BuilderPubkey phase0.BLSPubKey           `json:"builder_pubkey" yaml:"builder_pubkey"`
+	PQData        phase0.Root                `json:"pq_data" yaml:"pq_data"`
 }
 
 // ValidatorPQRegistration is a validator registration recorded in the beacon state.
 type ValidatorPQRegistration struct {
-	ValidatorIndex phase0.ValidatorIndex `ssz-index:"0" json:"validator_index" yaml:"validator_index"`
-	PQData         ValidatorPQData       `ssz-index:"1" json:"pq_data" yaml:"pq_data"`
+	ValidatorIndex phase0.ValidatorIndex `json:"validator_index" yaml:"validator_index"`
+	PQData         ValidatorPQData       `json:"pq_data" yaml:"pq_data"`
 }
 
 // BuilderPQRegistration is a builder registration recorded in the beacon state.
 type BuilderPQRegistration struct {
-	BuilderPubkey phase0.BLSPubKey `ssz-index:"0" json:"builder_pubkey" yaml:"builder_pubkey"`
-	PQData        phase0.Root      `ssz-index:"1" json:"pq_data" yaml:"pq_data"`
+	BuilderPubkey phase0.BLSPubKey `json:"builder_pubkey" yaml:"builder_pubkey"`
+	PQData        phase0.Root      `json:"pq_data" yaml:"pq_data"`
 }
 
 // ExecutionRequests represents execution-layer requests in Heze, including EIP-8483.
