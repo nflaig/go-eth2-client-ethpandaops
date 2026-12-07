@@ -19,3 +19,24 @@ types:
     output: signedexecutionpayloadbid_ssz.go
   - name: SignedInclusionList
     output: signedinclusionlist_ssz.go
+
+  - name: ValidatorPQRegistrationRequest
+    output: validatorpqregistrationrequest_ssz.go
+
+  - name: ValidatorPQRegistration
+    output: validatorpqregistration_ssz.go
+
+  - name: BuilderPQRegistrationRequest
+    output: builderpqregistrationrequest_ssz.go
+
+  - name: BuilderPQRegistration
+    output: builderpqregistration_ssz.go
+
+  - name: ExecutionRequests
+    output: executionrequests_ssz.go
+
+  - name: ExecutionPayloadEnvelope
+    output: executionpayloadenvelope_ssz.go
+
+  - name: SignedExecutionPayloadEnvelope
+    output: signedexecutionpayloadenvelope_ssz.go

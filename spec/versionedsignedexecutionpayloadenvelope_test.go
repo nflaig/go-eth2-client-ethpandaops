@@ -7,18 +7,19 @@ import (
 
 	"github.com/ethpandaops/go-eth2-client/spec"
 	"github.com/ethpandaops/go-eth2-client/spec/gloas"
+	"github.com/ethpandaops/go-eth2-client/spec/heze"
 	"github.com/ethpandaops/go-eth2-client/spec/phase0"
 )
 
 func TestVersionedSignedExecutionPayloadEnvelopeHeze(t *testing.T) {
 	payload := &gloas.ExecutionPayload{BlockNumber: 42}
-	requests := &gloas.ExecutionRequests{}
+	requests := &heze.ExecutionRequests{}
 	root := phase0.Root{0x01}
 
 	envelope := &spec.VersionedSignedExecutionPayloadEnvelope{
 		Version: spec.DataVersionHeze,
-		Gloas: &gloas.SignedExecutionPayloadEnvelope{
-			Message: &gloas.ExecutionPayloadEnvelope{
+		Heze: &heze.SignedExecutionPayloadEnvelope{
+			Message: &heze.ExecutionPayloadEnvelope{
 				Payload:           payload,
 				ExecutionRequests: requests,
 				BuilderIndex:      7,
@@ -46,7 +47,7 @@ func TestVersionedSignedExecutionPayloadEnvelopeHeze(t *testing.T) {
 
 	unsigned := &spec.VersionedExecutionPayloadEnvelope{
 		Version: spec.DataVersionHeze,
-		Gloas:   envelope.Gloas.Message,
+		Heze:    envelope.Heze.Message,
 	}
 
 	gotPayload, err = unsigned.Payload()

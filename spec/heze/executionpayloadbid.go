@@ -23,8 +23,7 @@ import (
 	"github.com/goccy/go-yaml"
 )
 
-// ExecutionPayloadBid represents an execution payload bid for EIP-7732, carrying
-// the inclusion list bits added in Heze (EIP-7805).
+// ExecutionPayloadBid represents an execution payload bid for EIP-7732.
 type ExecutionPayloadBid struct {
 	ParentBlockHash       phase0.Hash32              `ssz-index:"0"`
 	ParentBlockRoot       phase0.Root                `ssz-index:"1"`
@@ -38,7 +37,6 @@ type ExecutionPayloadBid struct {
 	ExecutionPayment      phase0.Gwei                `ssz-index:"9"`
 	BlobKZGCommitments    []deneb.KZGCommitment      `ssz-index:"10" ssz-type:"progressive-list"`
 	ExecutionRequestsRoot phase0.Root                `ssz-index:"11"`
-	InclusionListBits     []byte                     `ssz-index:"12" dynssz-size:"INCLUSION_LIST_COMMITTEE_SIZE/8" ssz-size:"2"`
 }
 
 // String returns a string version of the structure.

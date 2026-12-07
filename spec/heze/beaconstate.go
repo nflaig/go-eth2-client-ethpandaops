@@ -25,8 +25,7 @@ import (
 	"github.com/goccy/go-yaml"
 )
 
-// BeaconState represents a beacon state for Heze, whose latest execution payload
-// bid is the one extended by EIP-7805.
+// BeaconState represents a beacon state for Heze.
 type BeaconState struct {
 	GenesisTime                   uint64                              `ssz-index:"0"`
 	GenesisValidatorsRoot         phase0.Root                         `ssz-index:"1" ssz-size:"32"`
@@ -70,6 +69,8 @@ type BeaconState struct {
 	LatestExecutionPayloadBid     *ExecutionPayloadBid                `ssz-index:"43"`
 	PayloadExpectedWithdrawals    []*capella.Withdrawal               `ssz-index:"44" ssz-type:"progressive-list"`
 	PTCWindow                     [][]phase0.ValidatorIndex           `ssz-index:"45" dynssz-size:"(2+MIN_SEED_LOOKAHEAD)*SLOTS_PER_EPOCH,PTC_SIZE" ssz-size:"96,512"`
+	ValidatorPQRegistrations      []*ValidatorPQRegistration          `ssz-index:"46" ssz-type:"progressive-list"`
+	BuilderPQRegistrations        []*BuilderPQRegistration            `ssz-index:"47" ssz-type:"progressive-list"`
 }
 
 // String returns a string version of the structure.

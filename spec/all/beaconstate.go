@@ -86,6 +86,8 @@ type BeaconState struct {
 	LatestExecutionPayloadBid     *ExecutionPayloadBid
 	PayloadExpectedWithdrawals    []*capella.Withdrawal
 	PTCWindow                     [][]phase0.ValidatorIndex
+	ValidatorPQRegistrations      []*heze.ValidatorPQRegistration
+	BuilderPQRegistrations        []*heze.BuilderPQRegistration
 }
 
 // viewType returns the fork-specific schema type pointer used as the view

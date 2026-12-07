@@ -19,10 +19,12 @@ import (
 
 	apiv1all "github.com/ethpandaops/go-eth2-client/api/v1/all"
 	apiv1gloas "github.com/ethpandaops/go-eth2-client/api/v1/gloas"
+	apiv1heze "github.com/ethpandaops/go-eth2-client/api/v1/heze"
 	"github.com/ethpandaops/go-eth2-client/spec/bellatrix"
 	"github.com/ethpandaops/go-eth2-client/spec/capella"
 	"github.com/ethpandaops/go-eth2-client/spec/electra"
 	"github.com/ethpandaops/go-eth2-client/spec/gloas"
+	"github.com/ethpandaops/go-eth2-client/spec/heze"
 	"github.com/ethpandaops/go-eth2-client/spec/phase0"
 	"github.com/ethpandaops/go-eth2-client/spec/version"
 	"github.com/holiman/uint256"
@@ -72,19 +74,20 @@ func testGloasSignedExecutionPayloadEnvelope() *gloas.SignedExecutionPayloadEnve
 	}
 }
 
-// signedExecutionPayloadEnvelopeContentsTests enumerates the versions the
-// agnostic SignedExecutionPayloadEnvelopeContents must be wire-compatible
-// with. Gloas and Heze share the gloas view.
-func signedExecutionPayloadEnvelopeContentsTests() []struct {
+type envelopeContentsTestView interface {
+	MarshalSSZ() ([]byte, error)
+	HashTreeRoot() ([32]byte, error)
+}
+
+type envelopeContentsTest struct {
 	name    string
 	version version.DataVersion
-	view    *apiv1gloas.SignedExecutionPayloadEnvelopeContents
-} {
-	return []struct {
-		name    string
-		version version.DataVersion
-		view    *apiv1gloas.SignedExecutionPayloadEnvelopeContents
-	}{
+	view    envelopeContentsTestView
+}
+
+func signedExecutionPayloadEnvelopeContentsTests() []envelopeContentsTest {
+	gloasEnvelope := testGloasSignedExecutionPayloadEnvelope()
+	return []envelopeContentsTest{
 		{
 			name:    "Gloas",
 			version: version.DataVersionGloas,
@@ -97,10 +100,30 @@ func signedExecutionPayloadEnvelopeContentsTests() []struct {
 		{
 			name:    "Heze",
 			version: version.DataVersionHeze,
-			view: &apiv1gloas.SignedExecutionPayloadEnvelopeContents{
-				SignedExecutionPayloadEnvelope: testGloasSignedExecutionPayloadEnvelope(),
-				KZGProofs:                      testKZGProofs(),
-				Blobs:                          testBlobs(),
+			view: &apiv1heze.SignedExecutionPayloadEnvelopeContents{
+				SignedExecutionPayloadEnvelope: &heze.SignedExecutionPayloadEnvelope{
+					Message: &heze.ExecutionPayloadEnvelope{
+						Payload:               gloasEnvelope.Message.Payload,
+						BuilderIndex:          gloasEnvelope.Message.BuilderIndex,
+						BeaconBlockRoot:       gloasEnvelope.Message.BeaconBlockRoot,
+						ParentBeaconBlockRoot: gloasEnvelope.Message.ParentBeaconBlockRoot,
+						ExecutionRequests: &heze.ExecutionRequests{
+							ValidatorPQRegistrations: []*heze.ValidatorPQRegistrationRequest{{
+								SourceAddress:   bellatrix.ExecutionAddress{0x14},
+								ValidatorPubkey: phase0.BLSPubKey{0x15},
+								PQData:          heze.ValidatorPQData{0x16},
+							}},
+							BuilderPQRegistrations: []*heze.BuilderPQRegistrationRequest{{
+								SourceAddress: bellatrix.ExecutionAddress{0x17},
+								BuilderPubkey: phase0.BLSPubKey{0x18},
+								PQData:        phase0.Root{0x19},
+							}},
+						},
+					},
+					Signature: gloasEnvelope.Signature,
+				},
+				KZGProofs: testKZGProofs(),
+				Blobs:     testBlobs(),
 			},
 		},
 	}

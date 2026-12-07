@@ -18,6 +18,7 @@ import (
 
 	"github.com/ethpandaops/go-eth2-client/spec/electra"
 	"github.com/ethpandaops/go-eth2-client/spec/gloas"
+	"github.com/ethpandaops/go-eth2-client/spec/heze"
 )
 
 // VersionedExecutionRequests contains versioned execution layer triggered
@@ -28,7 +29,7 @@ type VersionedExecutionRequests struct {
 	Electra *electra.ExecutionRequests
 	Fulu    *electra.ExecutionRequests
 	Gloas   *gloas.ExecutionRequests
-	Heze    *gloas.ExecutionRequests
+	Heze    *heze.ExecutionRequests
 }
 
 // IsEmpty returns true if no fork-specific execution requests are populated.

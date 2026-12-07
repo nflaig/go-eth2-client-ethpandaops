@@ -74,6 +74,8 @@ type beaconStateJSON struct {
 	LatestExecutionPayloadBid     *ExecutionPayloadBid                `json:"latest_execution_payload_bid"`
 	PayloadExpectedWithdrawals    []*capella.Withdrawal               `json:"payload_expected_withdrawals"`
 	PTCWindow                     [][]string                          `json:"ptc_window"`
+	ValidatorPQRegistrations      []*ValidatorPQRegistration          `json:"validator_pq_registrations"`
+	BuilderPQRegistrations        []*BuilderPQRegistration            `json:"builder_pq_registrations"`
 }
 
 // MarshalJSON implements json.Marshaler.
@@ -156,6 +158,8 @@ func (b *BeaconState) MarshalJSON() ([]byte, error) {
 		BuilderPendingWithdrawals:     b.BuilderPendingWithdrawals,
 		LatestExecutionPayloadBid:     b.LatestExecutionPayloadBid,
 		PayloadExpectedWithdrawals:    b.PayloadExpectedWithdrawals,
+		ValidatorPQRegistrations:      b.ValidatorPQRegistrations,
+		BuilderPQRegistrations:        b.BuilderPQRegistrations,
 		PTCWindow:                     ptcWindow,
 	})
 }
@@ -420,6 +424,13 @@ func (b *BeaconState) UnmarshalJSON(input []byte) error {
 			}
 			b.PTCWindow[i][j] = phase0.ValidatorIndex(idx)
 		}
+	}
+
+	if err := json.Unmarshal(raw["validator_pq_registrations"], &b.ValidatorPQRegistrations); err != nil {
+		return errors.Wrap(err, "validator PQ registrations")
+	}
+	if err := json.Unmarshal(raw["builder_pq_registrations"], &b.BuilderPQRegistrations); err != nil {
+		return errors.Wrap(err, "builder PQ registrations")
 	}
 
 	return nil
